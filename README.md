@@ -3,6 +3,11 @@
 A small macOS menu-bar app that runs one `cloud-sql-proxy` per database on a fixed local port.
 The menu-bar icon shows how many databases are connected. Click it to switch each one on or off, or to copy its connection URL.
 
+<p>
+  <img src="docs/menu.png" alt="Menu-bar menu listing connections with on/off switches" width="353">
+  <img src="docs/manage.png" alt="Manage window with the connection list and the connection editor" width="490">
+</p>
+
 ## Install
 
 Requires macOS 14 or later and Cloud SQL Auth Proxy **v2**. The app runs on Apple Silicon and Intel.
@@ -46,6 +51,8 @@ Open **Manage… → +** and fill in:
 - **User / Password / Database**: only used to build the copied connection URL. The proxy doesn't need them.
 
 ### Import from a text file
+
+Start from [`connections.sample.txt`](connections.sample.txt): copy it, put in your own instance names and ports, then use **Manage… → Import…**. Keep your real list out of git (`connections.txt` is already in `.gitignore`).
 
 **Manage… → Import…** reads one connection per line, written as a `cloud-sql-proxy` command (the leading `cloud-sql-proxy` is optional). Blank lines and `#` comments are ignored:
 

@@ -273,4 +273,18 @@ do {
     precondition(!mayStopExternal(confirmed: verified, current: [54329: ExternalProxy(pid: 4242, instance: verified.instance)], db: target), "PID changed")
     precondition(!mayStopExternal(confirmed: verified, current: [54329: other], db: target), "instance changed")
 }
+// connections.sample.txt (shipped in the repo) must import cleanly
+do {
+    let sample = try! String(contentsOfFile: "connections.sample.txt", encoding: .utf8)
+    let d = parseConnectionLines(sample)
+    precondition(d.issues.isEmpty, "sample has skipped lines: \(d.issues.map(\.message))")
+    precondition(d.rows.count == 5, "sample rows: \(d.rows.count)")
+    let byInstance = Dictionary(uniqueKeysWithValues: d.rows.map { ($0.config.instance, $0) })
+    precondition(byInstance["my-project:europe-west1:analytics-db"]?.config.iamAuth == true)
+    let prod = byInstance["my-project:europe-west1:prod-db"]!
+    precondition(prod.config.credentialsFile == "/path/to/service account.json" && prod.config.privateIP && prod.requestedPort == 5441)
+    precondition(byInstance["my-project:us-central1:reporting-db"]?.requestedPort == nil)
+    precondition(d.rows.allSatisfy { $0.config.instance.hasPrefix("my-project:") }, "sample must stay generic")
+}
+
 print("ok")

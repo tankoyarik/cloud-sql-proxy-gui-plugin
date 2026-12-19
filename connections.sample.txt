@@ -1,0 +1,18 @@
+# Sample connections for Cloud SQL Plugin: Manage… → Import…
+# Copy this file, replace my-project:region:instance with your own Cloud SQL instance
+# connection names (GCP console → SQL → instance → "Connection name") and pick free local ports.
+# One cloud-sql-proxy command per line; the leading "cloud-sql-proxy" is optional.
+# Blank lines and lines starting with # are ignored.
+
+# Your own gcloud login (after `gcloud auth login`)
+cloud-sql-proxy -g -p 5439 my-project:us-central1:dev-db
+cloud-sql-proxy -g -p 5440 my-project:europe-west1:staging-db
+
+# IAM database authentication
+cloud-sql-proxy --auto-iam-authn -p 54329 my-project:europe-west1:analytics-db
+
+# Service-account key file (quote paths with spaces) over private IP
+cloud-sql-proxy -c "/path/to/service account.json" --private-ip -p 5441 my-project:europe-west1:prod-db
+
+# No port: the import preview assigns a free one
+cloud-sql-proxy -g my-project:us-central1:reporting-db
