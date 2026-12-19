@@ -21,7 +21,7 @@ The login command requires the Google Cloud CLI. Run it once if you use Applicat
 
 ### From the DMG
 
-1. Download `CloudSQLPlugin.dmg` from the [latest release](https://github.com/tankoyarik/cloud-sql-gui-plugin/releases/latest).
+1. Download `CloudSQLPlugin.dmg` from the [latest release](https://github.com/tankoyarik/cloud-sql-proxy-gui-plugin/releases/latest).
 2. Open the disk image, drag **Cloud SQL Plugin** to **Applications**, and open the copy in Applications.
 3. If macOS shows **Apple could not verify** and you trust the release, click **Done**. Open **System Settings → Privacy & Security**, scroll to Security, and click **Open Anyway**. Confirm when prompted.
 
@@ -32,8 +32,8 @@ Older release DMGs contain an ad-hoc-signed app. See [Apple's Gatekeeper instruc
 Install Xcode Command Line Tools with `xcode-select --install`, then run:
 
 ```bash
-git clone https://github.com/tankoyarik/cloud-sql-gui-plugin.git
-cd cloud-sql-gui-plugin
+git clone https://github.com/tankoyarik/cloud-sql-proxy-gui-plugin.git
+cd cloud-sql-proxy-gui-plugin
 make install    # builds, copies to /Applications, launches
 make dmg        # optional universal disk image at build/CloudSQLPlugin.dmg
 ```

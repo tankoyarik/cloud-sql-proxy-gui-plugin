@@ -4,7 +4,7 @@
 # so the unnotarized build opens without the "Apple could not verify" prompt.
 set -eu
 DEST="${DEST:-/Applications}"
-URL="https://github.com/tankoyarik/cloud-sql-gui-plugin/releases/latest/download/CloudSQLPlugin.dmg"
+URL="https://github.com/tankoyarik/cloud-sql-proxy-gui-plugin/releases/latest/download/CloudSQLPlugin.dmg"
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 
